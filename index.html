@@ -56,7 +56,66 @@
 }
 </script>
 <script defer src="metrics.js"></script>
-</head>
+<style>
+:root{--red:#d72923}
+#language{font:bold 13px D,Arial;border:1px solid #fff6;border-radius:30px;padding:10px 14px}
+#language:hover{background:white;color:#111}
+.hero{position:relative;isolation:isolate;background:#080808}
+.hero:before,.hero:after{content:"";position:absolute;inset:0;z-index:-1}
+.hero:before{background:url(hero.webp) 61% center/cover;transform-origin:72% 42%}
+.hero:after{background:linear-gradient(90deg,#050505ed,#06060699 36%,transparent 66%),linear-gradient(0deg,#050505a6,transparent 34%)}
+.hero h1{transform:scaleX(.87) skew(-5deg);text-shadow:0 4px 30px #0005;line-height:1.06}
+.hero h1 em{font-style:normal;position:relative}
+.hero h1 em:after{content:"";position:absolute;left:0;right:-4%;bottom:0;height:.105em;background:#f6372b;clip-path:polygon(1% 43%,68% 4%,100% 22%,85% 40%,98% 50%,3% 100%,8% 74%,0 88%);transform-origin:left}
+.hero h1 span{color:#ff3d32}
+.hero .btn,.btn{border-radius:100px}
+.hero .rating{text-decoration:none}
+.seal{position:absolute;width:clamp(123px,12vw,192px);right:6%;bottom:9%;aspect-ratio:1;display:grid;place-items:center;background:#c71f19;border:2px solid #ff6557;border-radius:50%;box-shadow:0 5px #821710,0 15px 38px #0008;transform:perspective(550px) rotateY(-14deg) rotateZ(12deg);transition:transform .4s}
+.seal:hover{transform:perspective(550px) rotateY(12deg) rotateZ(-8deg)}
+.seal svg{position:absolute;width:100%;height:100%;fill:white;font:bold 10px D,Arial;letter-spacing:1.2px}
+.pole{width:19%;height:41%;position:relative;box-shadow:3px 6px 9px #0006;background:linear-gradient(90deg,#0009,transparent 21%,#fffa 33%,transparent 50%,#0001 65%,#0009),repeating-linear-gradient(-38deg,#fff 0 8px,#e41d23 8px 16px,#fff 16px 24px,#16489f 24px 32px);background-size:100% 100%,100% 40.61px}
+.pole:before,.pole:after{content:"";position:absolute;inset:-25% -16% auto;height:23%;background:linear-gradient(90deg,#333,#aaa 14%,white 30%,#777 61%,#222 79%,#eee);border-radius:60% 60% 10% 10%;border-bottom:2px solid #333;box-shadow:0 1px white}
+.pole:after{top:auto;bottom:-25%;transform:rotateX(180deg)}
+.ribbon{display:flex;justify-content:space-evenly;align-items:center;background:var(--red);color:white;padding:15px 2%;text-transform:uppercase;font:700 clamp(14px,1.5vw,24px)/1.25 O,Arial;letter-spacing:.04em}
+.ribbon i{font-style:normal}
+.photos button{position:relative;background:#111;color:white;transition:transform .22s,box-shadow .3s;border-radius:6px}
+.photos button:after{content:"↗";position:absolute;right:14px;top:14px;background:#111b;border:1px solid #fff8;width:38px;border-radius:50%;font:22px/38px Arial}
+.photos span{position:absolute;inset:auto 0 0;text-align:left;padding:22% 6% 6%;background:linear-gradient(transparent,#000e);font:700 clamp(20px,2.5vw,40px)/1.2 O,Arial;text-transform:uppercase}
+.photos button:hover{box-shadow:0 14px 26px #0003}
+.photos img{transition:transform .6s}
+.photos button:hover img{transform:scale(1.075)}
+dialog .step{top:36%;background:#111d;border:1px solid #fff6}
+#prev{right:auto;left:8px}
+details[open] summary{color:#bb211b}
+#reviews{background:radial-gradient(ellipse at 100% 100%,#421612,transparent 55%),#101010}
+figure{border-top:1px solid #fff4;padding-top:24px}
+#visit .shop{border-radius:5px;box-shadow:-9px 9px var(--red)}
+@media(min-width:851px) and (max-width:1080px){nav{gap:14px}.bar{width:96%}.number{font-size:.84rem}.brand{font-size:1.3rem}}
+@media(max-width:850px){#language{margin-right:10px}.bar .number{margin-right:12px}}
+@media(max-width:680px){
+.hero:before{background: url(hero.webp) 82% top/auto 100% no-repeat;bottom:32%}
+.hero:after{background:linear-gradient(0deg,#080808 32%,#080808d6 45%,transparent 75%),linear-gradient(90deg,#0006,transparent)}
+.hero .wrap{padding-top:clamp(224px,63vw,335px)}
+.seal{width:96px;right:5%;top:16px;bottom:auto}
+.ribbon{font-size:clamp(12px,3.5vw,18px);padding:13px 0}
+.ribbon :nth-child(n+6){display:none}
+.hero h1{font-size:15.5vw}
+.hero .actions a{font-size:clamp(12px,3.6vw,16px)}
+.photos button:first-child span{font-size:30px}
+#language{padding:10px}
+}
+@media(max-width:440px){.bar .number{font-size:0;gap:0;padding:10px;margin-right:5px}.bar .number svg{width:20px;height:20px}}
+@media(prefers-reduced-motion:no-preference){
+@keyframes lens{from{transform:scale(1.1)}to{transform:scale(1)}}
+@keyframes stripes{to{background-position:0 0,0 -40.61px}}
+@keyframes twist{from{opacity:0;transform:perspective(550px) rotateY(100deg) rotateZ(-18deg) scale(.75)}}
+.hero:before{animation:lens 4s ease-out both}
+.hero h1 em:after{animation:draw .55s .42s backwards}
+.seal{animation:twist 1s .25s backwards}
+.pole{animation:stripes 1.55s linear 3}
+.seal:hover .pole{animation-iteration-count:infinite}
+}
+</style></head>
 <body id="home">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
 <symbol id="phone" viewBox="0 0 24 24"><path d="M6 2H4a2 2 0 0 0-2 2c1 10 8 17 18 18a2 2 0 0 0 2-2v-3q0-1-1.5-1.5L17 14.4q-1-.3-2 .6l-1.5 1.5a16 16 0 0 1-6-6L9 9q1-1 .6-2L8.5 3Q8 2 6 2Z"/></symbol>
@@ -69,16 +128,17 @@
 <a class="brand" href="#home"><svg><use href="#pole"/></svg><span>ALFREDO’S<small>BARBERSHOP</small></span></a>
 <nav id="menu"><a href="#home">Home</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#visit">Visit Us</a></nav>
 <a class="number" href="tel:+17605371057"><svg><use href="#phone"/></svg>(760) 537-1057</a>
-<button aria-expanded="false" aria-controls="menu" aria-label="Toggle menu" id="toggle">☰</button>
+<button id="language" aria-label="Español">ES</button><button aria-expanded="false" aria-controls="menu" aria-label="Toggle menu" id="toggle">☰</button>
 </div></header>
 <main>
 <section class="hero"><div class="wrap">
 <div class="label">Cathedral City, CA</div>
-<h1>Alfredo’s<br>Barbershop<span>.</span></h1>
+<h1><em>Alfredo’s</em><br>Barbershop<span>.</span></h1>
 <p>Walk-ins welcome. Appointments available.</p>
 <div class="actions"><a class="btn" href="tel:+17605371057"><svg><use href="#phone"/></svg>Call to Book</a><a class="btn outline" href="https://www.google.com/maps/dir/?api=1&destination=Alfredos+Barbershop+68470+E+Palm+Canyon+Dr+Ste+A+Cathedral+City+CA+92234" target="_blank" rel="noopener"><svg><use href="#pin"/></svg>Get Directions</a></div>
 <a class="rating" href="#reviews"><strong>4.8</strong><span class="stars" aria-label="out of 5">★★★★★</span><span>42 Google reviews</span></a>
-</div></section>
+</div><a href="#gallery" class="seal" aria-label="Gallery"><svg aria-hidden="true" viewBox="0 0 100 100"><defs><path id="ring" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1 -76 0"/></defs><text><textPath href="#ring" textLength="236">ALFREDO’S ✦ CATHEDRAL CITY ✦ </textPath></text></svg><i class="pole"></i></a></section>
+<div class="ribbon" aria-hidden="true"><span>Fades</span><i>✦</i><span>Scissor cuts</span><i>✦</i><span>Shaves</span><i>✦</i><span>Beard care</span><i>✦</i><span>Color</span></div>
 <section class="wrap block split" id="services"><div><div class="label">The menu</div><h2>Our Services</h2>
 <p>Walk in for a fade, scissor cut or straight razor shave at our Cathedral City barbershop on East Palm Canyon Drive.</p><p>Customers report spending <b>$30–$50</b> per visit.<br><a href="tel:+17605371057">Call for exact pricing.</a></p></div>
 <div class="list">
@@ -87,11 +147,11 @@
 <details><summary>Color &amp; Styling</summary><p>Hair coloring, straightening, shampoo and conditioning.</p></details>
 </div></section>
 <section class="wrap block" id="gallery"><div class="label">Gallery</div><h2>From the chair</h2>
-<p>See a cut you like? Tap the photo and show it to your barber.</p><div class="photos"><button><img loading="lazy" decoding="async" src="side.webp" alt="Classic side part with a tapered neckline"></button><button><img loading="lazy" decoding="async" src="fade.webp" alt="Close-cropped silver hair with a high skin fade"></button><button><img loading="lazy" decoding="async" src="taper.webp" alt="Slicked back hair with a low taper"></button></div></section>
-<dialog aria-label="Haircut photo"><button aria-label="Close photo">×</button><img alt=""><div class="cut"><strong></strong><small>Alfredo’s Barbershop · alfredosbarbershop.online</small></div></dialog>
+<p>See a cut you like? Tap the photo and show it to your barber.</p><div class="photos"><button><img loading="lazy" decoding="async" src="side.webp" alt="Classic side part with a tapered neckline"><span>Side part</span></button><button><img loading="lazy" decoding="async" src="fade.webp" alt="Close-cropped silver hair with a high skin fade"><span>High fade</span></button><button><img loading="lazy" decoding="async" src="taper.webp" alt="Slicked back hair with a low taper"><span>Low taper</span></button></div></section>
+<dialog aria-label="Haircut photo"><button aria-label="Close photo">×</button><img alt=""><button class="step" id="prev" aria-label="Previous cut">‹</button><button class="step" id="next" aria-label="Next cut">›</button><div class="cut" aria-live="polite"><strong></strong><small>Alfredo’s Barbershop · alfredosbarbershop.online</small></div></dialog>
 <section id="reviews"><div class="wrap block"><div class="label">Google reviews</div><h2>Client reviews</h2><div class="quotes">
-<figure><span class="stars" aria-label="5 stars">★★★★★</span><blockquote>“I popped in for haircut on a Sunday. I was over due. Jaime did gave me an outstanding cut with attention to details.”</blockquote><figcaption>Jason Coyne</figcaption></figure>
-<figure><span class="stars" aria-label="5 stars">★★★★★</span><blockquote>“I recently moved to the area so I happened to find this barbershop on a whim. Ezekiel and Gianni are top-notch when it comes to cutting hair!”</blockquote><figcaption>Carson Wight</figcaption></figure>
+<figure><span class="stars" aria-label="5 stars">★★★★★</span><blockquote lang="en">“I popped in for haircut on a Sunday. I was over due. Jaime did gave me an outstanding cut with attention to details.”</blockquote><figcaption>Jason Coyne</figcaption></figure>
+<figure><span class="stars" aria-label="5 stars">★★★★★</span><blockquote lang="en">“I recently moved to the area so I happened to find this barbershop on a whim. Ezekiel and Gianni are top-notch when it comes to cutting hair!”</blockquote><figcaption>Carson Wight</figcaption></figure>
 </div><a class="more" href="https://www.google.com/maps/search/?api=1&query=Alfredos+Barbershop+68470+E+Palm+Canyon+Dr+Cathedral+City" target="_blank" rel="noopener">View on Google Maps</a></div></section>
 <section class="wrap block split" id="visit"><img class="shop" src="shop.webp" alt="Alfredo’s storefront on East Palm Canyon Drive"><div><div class="label">Cathedral City</div><h2>Visit us</h2>
 <p>68470 E Palm Canyon Dr, Ste A<br>Cathedral City, CA 92234</p><a href="tel:+17605371057">(760) 537-1057</a>
@@ -106,7 +166,68 @@ function showMenu(open){menu.classList.toggle('visible',open);toggle.setAttribut
 toggle.onclick=()=>showMenu(!menu.classList.contains('visible'));
 document.addEventListener('click',e=>{if(e.target!==toggle)showMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')showMenu(false)});
-document.querySelectorAll('.photos button').forEach(b=>b.onclick=()=>{const img=dialog.querySelector('img');img.src=b.firstChild.src;img.alt=b.firstChild.alt;dialog.querySelector('strong').textContent=img.alt;dialog.showModal()});
-dialog.onclick=e=>{if(e.target===dialog||e.target.closest('button'))dialog.close()};
+const cards=[...document.querySelectorAll('.photos button')],picture=dialog.querySelector('img'),motionOK=matchMedia('(prefers-reduced-motion:no-preference)');
+let selected=0,startX;
+function displayCut(i){
+ selected=(i+cards.length)%cards.length;
+ const source=cards[selected].querySelector('img');
+ picture.src=source.src; picture.alt=source.alt;
+ dialog.querySelector('strong').textContent=(selected+1)+' / 3  ·  '+source.alt;
+ if(!dialog.open)dialog.showModal();
+ if(motionOK.matches)picture.animate?.([{opacity:.5,transform:'perspective(850px) rotateY(-10deg)'},{opacity:1,transform:'none'}],{duration:260});
+}
+cards.forEach((card,i)=>{
+ card.onclick=()=>displayCut(i);
+ card.onpointermove=e=>{
+  if(!motionOK.matches||e.pointerType!=='mouse')return;
+  const r=card.getBoundingClientRect();
+  card.style.transform='perspective(900px) rotateY('+((e.clientX-r.left)/r.width-.5)*15+'deg) rotateX('+(0.5-(e.clientY-r.top)/r.height)*12+'deg) translateY(-5px)';
+ };
+ card.onpointerleave=()=>card.style.transform='';
+});
+dialog.onclick=e=>{
+ if(e.target.id==='prev')displayCut(selected-1);
+ else if(e.target.id==='next')displayCut(selected+1);
+ else if(e.target===dialog||e.target.closest('button'))dialog.close();
+};
+dialog.onkeydown=e=>{if(e.key==='ArrowLeft')displayCut(selected-1);if(e.key==='ArrowRight')displayCut(selected+1)};
+picture.ontouchstart=e=>startX=e.touches[0].clientX;
+picture.ontouchend=e=>{const d=startX-e.changedTouches[0].clientX;if(Math.abs(d)>45)displayCut(selected+Math.sign(d))};
+const es={
+'Home':'Inicio','Services':'Servicios','Gallery':'Galería','Reviews':'Reseñas','Visit Us':'Visítanos','Visit us':'Visítanos','Toggle menu':'Abrir o cerrar menú',
+'Walk-ins welcome. Appointments available.':'Te atendemos con o sin cita.',
+'Call to Book':'Llama para agendar','Get Directions':'Cómo llegar','42 Google reviews':'42 reseñas en Google','out of 5':'de 5','5 stars':'5 estrellas',
+'The menu':'En la barbería','Our Services':'Servicios','Walk in for a fade, scissor cut or straight razor shave at our Cathedral City barbershop on East Palm Canyon Drive.':'Ven por un desvanecido, un corte a tijera o un afeitado con navaja en East Palm Canyon Drive.',
+'Customers report spending':'Según los clientes, el costo es de','per visit.':'por visita.','Call for exact pricing.':'Llama para consultar precios.',
+'Haircuts & Fades':'Cortes y desvanecidos','Fade cuts, scissor cuts, long haircuts and cuts for curly hair.':'Desvanecidos, cortes a tijera y cortes para cabello largo o rizado.',
+'Shaves & Beard Care':'Afeitado y barba','Classic shaves, straight razor shaves and beard conditioning.':'Afeitado clásico, rasurado con navaja y acondicionamiento de barba.',
+'Color & Styling':'Color y peinado','Hair coloring, straightening, shampoo and conditioning.':'Tinte, alaciado, lavado y acondicionamiento.',
+'From the chair':'Nuestros cortes','See a cut you like? Tap the photo and show it to your barber.':'¿Te gusta un corte? Toca la foto y enséñasela a tu barbero.',
+'Classic side part with a tapered neckline':'Raya de lado con la nuca desvanecida','Close-cropped silver hair with a high skin fade':'Corte corto con desvanecido alto a ras de piel','Slicked back hair with a low taper':'Peinado hacia atrás con desvanecido bajo',
+'Side part':'Raya de lado','High fade':'Degradado alto','Low taper':'Degradado bajo','Haircut photo':'Foto del corte','Close photo':'Cerrar foto','Previous cut':'Corte anterior','Next cut':'Siguiente corte',
+'Google reviews':'Reseñas de Google','Client reviews':'Lo que dicen los clientes','View on Google Maps':'Ver en Google Maps','Monday – Saturday':'Lunes a sábado','Sunday':'Domingo','Holiday hours may vary.':'El horario puede variar en días festivos.',
+'Alfredo’s storefront on East Palm Canyon Drive':'Fachada de la barbería en East Palm Canyon Drive',
+'Fades':'Desvanecidos','Scissor cuts':'Cortes a tijera','Shaves':'Afeitados','Beard care':'Barba','Color':'Color',
+'Latino-owned   ·   LGBTQ+ friendly':'Negocio latino · Comunidad LGBTQ+ bienvenida',
+'Allow':'Aceptar','Decline':'Rechazar','Analytics preferences':'Preferencias de análisis','Optional analytics':'Análisis opcional','Allow Google Analytics to measure visits, traffic sources and button taps? You can change your choice below.':'¿Permites que Google Analytics mida visitas, fuentes de tráfico y clics? Puedes cambiar tu decisión abajo.',
+'First time here? Get $5 off your first haircut.':'Recibe $5 de descuento en tu primer corte.','View offer →':'Ver oferta →'
+};
+const langButton=document.querySelector('#language'),changes=[];
+const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+while(walker.nextNode()){
+ const n=walker.currentNode,en=n.data,key=en.trim();
+ if(Object.hasOwn(es,key))changes.push(on=>n.data=on?en.replace(key,es[key]):en);
+}
+for(const el of document.querySelectorAll('[alt],[aria-label]')){
+ const attr=el.hasAttribute('alt')?'alt':'aria-label',en=el.getAttribute(attr);
+ if(es[en])changes.push(on=>el.setAttribute(attr,on?es[en]:en));
+}
+function translate(on){
+ document.documentElement.lang=on?'es':'en';
+ changes.forEach(f=>f(on));
+ langButton.textContent=on?'EN':'ES';
+ langButton.setAttribute('aria-label',on?'English':'Español');
+}
+langButton.onclick=()=>{const on=document.documentElement.lang!=='es';translate(on);try{localStorage.setItem('alf-language',on?'es':'en')}catch{}};
+try{translate(localStorage.getItem('alf-language')==='es')}catch{}
 </script></body></html>
-
