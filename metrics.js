@@ -23,7 +23,8 @@
       const el = e.target.closest('a, .photos button');
       if (!el || !enabled) return;
       let event;
-      if (el.matches('a[href^="tel:"]')) event = 'tap_call';
+      if (el.matches('#fresh a')) event = 'offer_claim';
+      else if (el.matches('a[href^="tel:"]')) event = 'tap_call';
       else if (el.matches('a[href^="https://www.google.com/maps/dir/"]')) event = 'tap_directions';
       else if (el.matches('.photos button')) event = 'view_cut';
       if (!event) return;
@@ -55,3 +56,4 @@
   if (choice==='yes') enable();
   else if (choice!=='no') panel.hidden=false;
 })();
+
