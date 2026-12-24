@@ -229,5 +229,17 @@ function translate(on){
  langButton.setAttribute('aria-label',on?'English':'Español');
 }
 langButton.onclick=()=>{const on=document.documentElement.lang!=='es';translate(on);try{localStorage.setItem('alf-language',on?'es':'en')}catch{}};
-try{translate(localStorage.getItem('alf-language')==='es')}catch{}
+function preferredLanguage(){
+ try{
+  const saved=localStorage.getItem('alf-language');
+  if(saved==='en'||saved==='es')return saved;
+ }catch{}
+ const languages=navigator.languages?.length?navigator.languages:[navigator.language];
+ for(const tag of languages){
+  const base=(tag||'').toLowerCase().split(/[-_]/)[0];
+  if(base==='en'||base==='es')return base;
+ }
+ return 'en';
+}
+translate(preferredLanguage()==='es');
 </script></body></html>
