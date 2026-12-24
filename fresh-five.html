@@ -1,5 +1,30 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name=robots content="noindex,nofollow"><title>First haircut • Alfredo’s Barbershop</title>
 <style>*{box-sizing:border-box}body{margin:0;background:#111;color:#f7f5ef;text-align:center;font:16px/1.5 Arial;padding:6vh 5%}main{margin:24px auto;max-width:410px;color:#191919;background:#faf7ef;border-radius:14px;overflow:hidden}h1{font:bold 30px Georgia;margin:0}h2{font:900 clamp(56px,17vw,90px)/1 Arial;letter-spacing:-.07em;margin:24px 0 4px}b{background:#b5201c;color:white;display:block;padding:14px;letter-spacing:3px;font-size:12px}section{border-top:2px dashed #b6ac9b;padding:24px 18px;margin-top:26px}strong{font:bold 36px monospace;letter-spacing:5px}p{margin:8px auto;max-width:290px}a{color:inherit}small{color:#555}</style>
 <h1>Alfredo’s Barbershop</h1>Cathedral City, CA
-<main><b>WEBSITE SPECIAL</b><h2>$5 OFF</h2>your first haircut<section><p>Show this screen to your barber before paying.</p><small>First visit only · One per customer</small></section></main>
-<p>68470 E Palm Canyon Dr, Ste A<br>Cathedral City, CA 92234</p><br><a href="index.html">← Back to the shop</a></html>
+<main><b>WEBSITE SPECIAL</b><h2>$5 OFF</h2><span>your first haircut</span><section><p>Show this screen to your barber before paying.</p><small>First visit only · One per customer</small></section></main>
+<p>68470 E Palm Canyon Dr, Ste A<br>Cathedral City, CA 92234</p><br><a href="index.html">← Back to the shop</a><p><button id="language" style="background:none;color:inherit;border:1px solid;padding:12px 20px;border-radius:30px;cursor:pointer">ES</button></p>
+<script>
+const langButton=document.querySelector('#language');
+const labels={'b':'PROMOCIÓN WEB','h2':'$5 MENOS','span':'en tu primer corte','section p':'Muéstrale esta pantalla a tu barbero antes de pagar.','small':'Solo en tu primera visita · Una vez por cliente','a':'← Volver a la barbería','title':'Primer corte • Alfredo’s Barbershop'};
+const items=Object.entries(labels).map(([selector,es])=>{const el=document.querySelector(selector);return [el,el.textContent,es]});
+function translate(on){
+ document.documentElement.lang=on?'es':'en';
+ items.forEach(([el,en,es])=>el.textContent=on?es:en);
+ langButton.textContent=on?'EN':'ES';
+ langButton.setAttribute('aria-label',on?'English':'Español');
+}
+langButton.onclick=()=>{const on=document.documentElement.lang!=='es';translate(on);try{localStorage.setItem('alf-language',on?'es':'en')}catch{}};
+function preferredLanguage(){
+ try{
+  const saved=localStorage.getItem('alf-language');
+  if(saved==='en'||saved==='es')return saved;
+ }catch{}
+ const languages=navigator.languages?.length?navigator.languages:[navigator.language];
+ for(const tag of languages){
+  const base=(tag||'').toLowerCase().split(/[-_]/)[0];
+  if(base==='en'||base==='es')return base;
+ }
+ return 'en';
+}
+translate(preferredLanguage()==='es');
+</script></html>
