@@ -63,6 +63,8 @@
 <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
 <symbol id="pole" viewBox="0 0 30 60"><path fill="currentColor" d="M7 9a8 8 0 0 1 16 0ZM7 51a8 8 0 0 0 16 0ZM4 11h22v3H4zm0 35h22v3H4zm3-30h16v28H7z"/><path fill="#e43532" d="M7 20l6-4h10L7 27zm0 14 16-11v7L7 41zm5 10 11-7v7z"/></symbol>
 </svg>
+<section id="fresh" style="background:#b5201c;color:white;display:flex;align-items:center;justify-content:center;gap:4vw;padding:12px 5%;font:bold 15px/1.35 D,Arial">
+<span>First time here? Get $5 off your first haircut.</span><a style="white-space:nowrap;background:#fff;color:#171717;padding:11px 16px;text-decoration:none;border-radius:4px" href="fresh-five.html">View offer →</a></section>
 <header><div class="wrap bar">
 <a class="brand" href="#home"><svg><use href="#pole"/></svg><span>ALFREDO’S<small>BARBERSHOP</small></span></a>
 <nav id="menu"><a href="#home">Home</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#visit">Visit Us</a></nav>
@@ -107,3 +109,4 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')showMenu(false)});
 document.querySelectorAll('.photos button').forEach(b=>b.onclick=()=>{const img=dialog.querySelector('img');img.src=b.firstChild.src;img.alt=b.firstChild.alt;dialog.querySelector('strong').textContent=img.alt;dialog.showModal()});
 dialog.onclick=e=>{if(e.target===dialog||e.target.closest('button'))dialog.close()};
 </script></body></html>
+
