@@ -25,3 +25,9 @@ a{color:inherit;text-underline-offset:4px}header a,.hero a,.btn{text-decoration:
   .brand:hover svg{rotate:-12deg}
   nav a:hover:after{transform-origin:left;animation:draw .23s ease-out}
 }
+#gallery>p{margin:-8px 0 24px}
+dialog img{max-height:65vh}
+.cut{padding:14px 18px 18px;max-width:min(85vw,470px)}
+.cut small{display:block;margin-top:5px;color:#ddd}
+#measurement{padding:20px 0}
+#measurement button,#preferences{font:inherit;text-decoration:underline;padding:10px}
